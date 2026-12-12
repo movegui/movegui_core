@@ -9,11 +9,5 @@ enum ModuleType {
   activity,
   alert,
   link,
-  laundry,
-  pastry,
-  supplier,
-  professional,
-  superMarket,
-  pharmacy,
-  restaurant,
+  config,
 }

@@ -1,24 +1,23 @@
 import 'package:movegui_core/consts/movegui_collections.dart';
-import 'package:movegui_core/enum/enum_module_type.dart';
+import 'package:movegui_core/enum/enum_config_type.dart';
 
 enum EstablishmentType {
-  laundry(module: ModuleType.laundry, nameKey: 'module_pressing_name'),
-  pastry(module: ModuleType.pastry, nameKey: 'module_pastry_name'),
-  supplier(module: ModuleType.supplier, nameKey: 'module_supplier_name'),
+  laundry(module: ConfigType.laundry, nameKey: 'module_pressing_name'),
+  pastry(module: ConfigType.pastry, nameKey: 'module_pastry_name'),
+  supplier(module: ConfigType.supplier, nameKey: 'module_supplier_name'),
   professional(
-    module: ModuleType.professional,
+    module: ConfigType.professional,
     nameKey: 'module_professional_name',
   ),
   superMarket(
-    module: ModuleType.superMarket,
+    module: ConfigType.superMarket,
     nameKey: 'module_super_market_name',
   ),
-  delivery(module: ModuleType.delivery, nameKey: 'module_delivery_name'),
-  pharmacy(module: ModuleType.pharmacy, nameKey: 'module_pharmacy_name'),
-  restaurant(module: ModuleType.restaurant, nameKey: 'module_restaurant_name'),
-  other(module: ModuleType.other, nameKey: 'module_other_name');
+  pharmacy(module: ConfigType.pharmacy, nameKey: 'module_pharmacy_name'),
+  restaurant(module: ConfigType.restaurant, nameKey: 'module_restaurant_name'),
+  other(module: ConfigType.other, nameKey: 'module_other_name');
 
-  final ModuleType module;
+  final ConfigType module;
   final String nameKey;
 
   const EstablishmentType({required this.module, required this.nameKey});
@@ -38,8 +37,6 @@ enum EstablishmentType {
         MoveGuiCollections.COLLECTION_SUPER_MARKETS,
 
       EstablishmentType.supplier => MoveGuiCollections.COLLECTION_SUPPLIERS,
-
-      EstablishmentType.delivery => MoveGuiCollections.COLLECTION_DELIVERIES,
 
       EstablishmentType.pharmacy => MoveGuiCollections.COLLECTION_PHARMACIES,
 
