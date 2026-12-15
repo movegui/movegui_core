@@ -4,22 +4,16 @@ import 'package:movegui_core/models/model.dart';
 
 class RecentActivitiesModel extends Model {
   final EstablishmentType establishmentType;
-  final ActivityCategory category;
+  final ActivityStatus status;
   final String title;
-  final String? establishmentId;
-  final String? userId;
-  final String? orderId;
   final Map<String, dynamic> metadata;
   final ActivityType activityType;
 
   RecentActivitiesModel({
     required this.establishmentType,
-    required this.category,
+    required this.status,
     required this.title,
     required this.metadata,
-    this.establishmentId,
-    this.userId,
-    this.orderId,
     required super.id,
     required super.name,
     required super.createdAt,
@@ -28,20 +22,14 @@ class RecentActivitiesModel extends Model {
   });
 
   factory RecentActivitiesModel.fromjson(Map<String, dynamic> json) {
-    final rawActivityType = json['activityType'];
-    final String normalizedActivityTypeId = rawActivityType is Map
-        ? (rawActivityType['id'] as String? ??
-              rawActivityType['name'] as String? ??
-              'other')
-        : (rawActivityType is String ? rawActivityType : 'other');
-
     return RecentActivitiesModel(
       establishmentType: EstablishmentType.fromJson(json['establishmentType']),
 
-      category: ActivityCategory.values.firstWhere(
-        (category) => category.name == json['category'],
-        orElse: () => ActivityCategory.system,
+      status: ActivityStatus.values.firstWhere(
+        (status) => status.name == json['status'],
+        orElse: () => ActivityStatus.other,
       ),
+
       title: json['title'],
       metadata: Map<String, dynamic>.from(json['metadata'] as Map? ?? {}),
       id: json['id'],
@@ -51,20 +39,9 @@ class RecentActivitiesModel extends Model {
           : DateTime.now(),
 
       activityType: ActivityType.values.firstWhere(
-        (store) =>
-            store.id == normalizedActivityTypeId ||
-            store.name == normalizedActivityTypeId,
+        (activityType) => activityType.name == json['activityType'],
         orElse: () => ActivityType.other,
       ),
-      userId: json['userId'],
-      orderId: json['orderId'],
-      establishmentId: json['establishmentId'],
-
-      /*
-        activityType: ActivityType.values.firstWhere(
-          (value) => value.name == json['activityType'].name,
-        ),
-        */
     );
   }
 
@@ -72,12 +49,9 @@ class RecentActivitiesModel extends Model {
   Map<String, dynamic> toJson() => {
     ...super.toJson(),
     'establishmentType': establishmentType.toJson(),
-    'category': category,
+    'activityType': activityType,
     'title': title,
     'metadata': metadata,
-    'establishmentId': establishmentId,
-    'userId': userId,
-    'orderId': orderId,
-    'activityType': activityType,
+    'status': status.name,
   };
 }

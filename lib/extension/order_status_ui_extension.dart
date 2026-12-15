@@ -18,15 +18,15 @@ extension OrderStatusUiExtension on OrderStatus {
 
   Color get color {
     return switch (this) {
-      OrderStatus.pending => Colors.orange,
-      OrderStatus.inProgress => Colors.blue,
-      OrderStatus.accepted => Colors.lightGreen,
-      OrderStatus.assigned => Colors.indigo,
-      OrderStatus.processing => Colors.deepPurple,
-      OrderStatus.delivered => Colors.teal,
-      OrderStatus.completed => Colors.green,
-      OrderStatus.picked => Colors.blueGrey,
-      OrderStatus.cancelled => Colors.red,
+      OrderStatus.pending => Color(0xFFD97706),
+      OrderStatus.inProgress => Color(0xFF2563EB),
+      OrderStatus.accepted => Color(0xFF16A34A),
+      OrderStatus.assigned => Color(0xFF6366F1),
+      OrderStatus.processing => Color(0xFF9333EA),
+      OrderStatus.delivered => Color(0xFF0D9488),
+      OrderStatus.completed => Color(0xFF15803D),
+      OrderStatus.picked => Color(0xFF64748B),
+      OrderStatus.cancelled => Color(0xFFDC2626),
     };
   }
 }
