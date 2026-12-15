@@ -17,6 +17,7 @@ void main() {
         'activityType': ActivityType.establishment.name,
         'status': ActivityStatus.cancelled.name,
         'title': 'Creation Laundry',
+        'reference': '00#201',
       };
       final recent = RecentActivitiesModel.fromjson(json);
       expect(recent.name, 'Recent');

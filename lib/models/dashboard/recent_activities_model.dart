@@ -6,6 +6,7 @@ class RecentActivitiesModel extends Model {
   final EstablishmentType establishmentType;
   final ActivityStatus status;
   final String title;
+  final String reference;
   final Map<String, dynamic> metadata;
   final ActivityType activityType;
 
@@ -19,6 +20,7 @@ class RecentActivitiesModel extends Model {
     required super.createdAt,
     super.description,
     required this.activityType,
+    required this.reference,
   });
 
   factory RecentActivitiesModel.fromjson(Map<String, dynamic> json) {
@@ -34,6 +36,7 @@ class RecentActivitiesModel extends Model {
       metadata: Map<String, dynamic>.from(json['metadata'] as Map? ?? {}),
       id: json['id'],
       name: json['name'],
+      reference: json['reference'],
       createdAt: json['createdAt'] != null
           ? Model.parseDateTime(json['createdAt'])
           : DateTime.now(),
@@ -53,5 +56,6 @@ class RecentActivitiesModel extends Model {
     'title': title,
     'metadata': metadata,
     'status': status.name,
+    'reference': reference,
   };
 }
