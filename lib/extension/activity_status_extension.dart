@@ -8,7 +8,7 @@ extension ActivityStatusExtension on ActivityStatus {
       ActivityStatus.updated => Icons.refresh_rounded,
       ActivityStatus.completed => Icons.check_circle_outline,
       ActivityStatus.processing => Icons.refresh_rounded,
-      ActivityStatus.registed => throw Icons.person_add_alt_1,
+      ActivityStatus.registed => Icons.person_add_alt_1,
       ActivityStatus.paid => Icons.payments_outlined,
       ActivityStatus.cancelled => Icons.cancel,
       ActivityStatus.other => Icons.outbox_outlined,
