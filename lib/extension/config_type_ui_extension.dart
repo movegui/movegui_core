@@ -15,6 +15,9 @@ extension ConfigTypeUiExtension on ConfigType {
       ConfigType.laundry_service => Icons.local_laundry_service_rounded,
       ConfigType.open_hours => Icons.schedule_rounded,
       ConfigType.configured_service => Icons.design_services,
+      ConfigType.owner => Icons.admin_panel_settings,
+      ConfigType.manager => Icons.supervisor_account,
+      ConfigType.employe => Icons.badge,
     };
   }
 
@@ -31,6 +34,9 @@ extension ConfigTypeUiExtension on ConfigType {
       ConfigType.laundry_service => Color(0xFF0891B2),
       ConfigType.open_hours => Color(0xFF0F766E),
       ConfigType.configured_service => Color(0xFFA21CAF),
+      ConfigType.owner => Colors.blue,
+      ConfigType.manager => Colors.purple,
+      ConfigType.employe => Colors.green,
     };
   }
 }

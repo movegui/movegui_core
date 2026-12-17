@@ -9,5 +9,8 @@ enum ConfigType {
   laundry_service,
   open_hours,
   configured_service,
+  owner,
+  manager,
+  employe,
   other,
 }
