@@ -45,7 +45,7 @@ class CompanyModel extends EstablishmentModel {
       imageUrl: json['imageUrl'] ?? '',
       address: AdressModel.fromJson(Map<String, dynamic>.from(addressJson)),
       email: json['email'] ?? '',
-      phone: json['telephon'] ?? '',
+      phone: json['phone'] ?? '',
       createdAt: json['createdAt'] != null
           ? Model.parseDateTime(json['createdAt'])
           : DateTime.now(),
