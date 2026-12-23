@@ -1,5 +1,6 @@
 import 'package:movegui_core/consts/movegui_collections.dart';
 import 'package:movegui_core/enum/enum_config_type.dart';
+import 'package:movegui_core/enum/enum_organization.dart';
 
 enum EstablishmentType {
   laundry(module: ConfigType.laundry, nameKey: 'module_pressing_name'),
@@ -19,8 +20,10 @@ enum EstablishmentType {
 
   final ConfigType module;
   final String nameKey;
+  final Organization organization;
 
-  const EstablishmentType({required this.module, required this.nameKey});
+  const EstablishmentType({required this.module, required this.nameKey})
+    : organization = Organization.Establishment;
 
   String get collectionName {
     return switch (this) {
@@ -49,6 +52,7 @@ enum EstablishmentType {
       'module': module.name,
       'nameKey': nameKey,
       'collectionName': collectionName,
+      'organization': organization,
     };
   }
 

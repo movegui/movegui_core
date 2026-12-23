@@ -1,6 +1,8 @@
+import 'package:movegui_core/enum/enum_organization.dart';
 import 'package:movegui_core/enum/enum_user_role.dart';
 import 'package:movegui_core/models/model.dart';
 import 'package:movegui_core/models/person_model.dart';
+import 'package:movegui_core/models/user/user_access_role.dart';
 
 class UserModel extends Model {
   final String? username;
@@ -8,6 +10,7 @@ class UserModel extends Model {
   final PersonModel? personModel;
   late bool isVerified;
   late UserRole role;
+  final Set<UserAccessModel> accesses;
   String? resetLink;
 
   UserModel({
@@ -21,6 +24,7 @@ class UserModel extends Model {
     required this.role,
     this.resetLink = '',
     required super.isActive,
+    this.accesses = const {},
   });
 
   @override
@@ -31,6 +35,7 @@ class UserModel extends Model {
     'personModel': personModel?.toJson(),
     'isVerified': isVerified,
     'role': role.name,
+    'accesses': accesses.map((access) => access.toJson()).toList(),
   };
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
@@ -48,5 +53,27 @@ class UserModel extends Model {
       orElse: () => UserRole.Guest,
     ),
     isActive: json['isActive'] ?? false,
+    accesses: (json['accesses'] as List<dynamic>? ?? [])
+        .map(
+          (item) =>
+              UserAccessModel.fromJson(Map<String, dynamic>.from(item as Map)),
+        )
+        .toSet(),
   );
+
+  bool hasAccess({
+    required Organization organization,
+    required UserRole role,
+    String? establishmentId,
+  }) {
+    return accesses.contains(
+      UserAccessModel(
+        organization: organization,
+        role: role,
+        establishmentId: establishmentId,
+      ),
+    );
+  }
+
+  Set<UserRole> get roles => accesses.map((access) => access.role).toSet();
 }
