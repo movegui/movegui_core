@@ -1,1 +1,1 @@
-enum EstablishmentRole { user, employe, manager, support, driver, owner }
+enum EstablishmentRole { user, employe, manager, support, driver, owner, guest }

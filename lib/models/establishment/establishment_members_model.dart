@@ -6,7 +6,7 @@ class EstablishmentMembersModel extends Model {
   final String userId;
   final String storeId;
   final EstablishmentType establishmentType;
-  final List<EstablishmentRole> roles;
+  final Set<EstablishmentRole> roles;
   final bool? isVerified;
 
   EstablishmentMembersModel({
@@ -36,15 +36,9 @@ class EstablishmentMembersModel extends Model {
       userId: json['userId'],
       storeId: json['storeId'],
       establishmentType: EstablishmentType.fromJson(json['establishmentType']),
-      roles: json['roles'] != null
-          ? (json['roles'] as List)
-                .map<EstablishmentRole>(
-                  (role) => EstablishmentRole.values.firstWhere(
-                    (elem) => elem.name == role,
-                  ),
-                )
-                .toList()
-          : <EstablishmentRole>[],
+      roles: (json['roles'] as List<dynamic>? ?? [])
+          .map((role) => EstablishmentRole.values.byName(role as String))
+          .toSet(),
       id: json['id'],
       name: json['name'],
       createdAt: json['createdAt'] != null
