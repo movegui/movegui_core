@@ -7,4 +7,5 @@ enum PlatformPermission {
   managePlatformDrivers,
   viewPlatformDashboard,
   managePlatformSettings,
+  other,
 }
