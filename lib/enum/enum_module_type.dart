@@ -10,4 +10,5 @@ enum ModuleType {
   alert,
   link,
   config,
+  menu,
 }

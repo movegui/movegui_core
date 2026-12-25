@@ -18,6 +18,7 @@ extension ModuleTypeUIExtension on ModuleType {
 
       ModuleType.other => Icons.apps_outlined,
       ModuleType.config => Icons.settings,
+      ModuleType.menu => Icons.menu,
     };
   }
 
@@ -38,6 +39,7 @@ extension ModuleTypeUIExtension on ModuleType {
       ModuleType.link => Colors.amber,
       ModuleType.order => Colors.deepPurple,
       ModuleType.config => Colors.grey,
+      ModuleType.menu => const Color(0xFF8B1E24),
     };
   }
 }
