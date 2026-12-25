@@ -3,7 +3,7 @@ import 'package:movegui_core/enum/enum_platform_permission.dart';
 
 class RouteModel {
   final String title;
-  final String route;
+  final String routeName;
   final Set<PlatformPermission> platformPermissions;
   final Set<EstablishmentPermission> establishmentPermissions;
 
@@ -11,7 +11,7 @@ class RouteModel {
     required this.title,
     required this.platformPermissions,
     required this.establishmentPermissions,
-    required this.route,
+    required this.routeName,
   });
 
   @override
@@ -20,10 +20,10 @@ class RouteModel {
       other is RouteModel &&
           runtimeType == other.runtimeType &&
           title == other.title &&
-          route == other.route &&
+          routeName == other.routeName &&
           platformPermissions.containsAll(other.platformPermissions) &&
           establishmentPermissions.containsAll(other.establishmentPermissions);
 
   @override
-  int get hashCode => '$route $title'.hashCode;
+  int get hashCode => '$routeName $title'.hashCode;
 }
