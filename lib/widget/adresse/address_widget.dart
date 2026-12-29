@@ -69,7 +69,7 @@ class AddressWidget extends StatelessWidget {
             controller: addressForm.address,
             focusNode: addressForm.addressFocusNode,
             prefixIcon: Icon(Icons.home),
-            hintText: AppLocalizations.of(context)!.input_hint_adress,
+            hintText: CoreLocalizations.of(context)!.input_hint_adress,
             isFullBorder: isFullBorder,
             validator: (vaule) {
               return MyValidators.textNameValidator(vaule);
@@ -80,7 +80,7 @@ class AddressWidget extends StatelessWidget {
             controller: addressForm.district,
             focusNode: addressForm.districtFocus,
             prefixIcon: Icon(Icons.location_city),
-            hintText: AppLocalizations.of(context)!.input_hint_quartier,
+            hintText: CoreLocalizations.of(context)!.input_hint_quartier,
             isFullBorder: isFullBorder,
             validator: (vaule) {
               return MyValidators.textNameValidator(vaule);
@@ -139,7 +139,7 @@ class AddressWidget extends StatelessWidget {
           controller: addressForm.longitude,
           focusNode: addressForm.longitudeFocusNode,
           prefixIcon: Icon(Icons.location_on),
-          hintText: AppLocalizations.of(context)!.input_hint_longitude,
+          hintText: CoreLocalizations.of(context)!.input_hint_longitude,
           isFullBorder: isFullBorder,
           validator: (vaule) {
             return MyValidators.textNameValidator(vaule);
@@ -149,7 +149,7 @@ class AddressWidget extends StatelessWidget {
           controller: addressForm.latitude,
           focusNode: addressForm.latitudeFocusNode,
           prefixIcon: Icon(Icons.location_on),
-          hintText: AppLocalizations.of(context)!.input_hint_latitude,
+          hintText: CoreLocalizations.of(context)!.input_hint_latitude,
           isFullBorder: isFullBorder,
           validator: (vaule) {
             return MyValidators.textNameValidator(vaule);

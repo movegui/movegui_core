@@ -40,8 +40,8 @@ class ButtonWidget extends StatelessWidget {
         } else {
           MessageWidget.errorMessage(
             context,
-            AppLocalizations.of(context)!.deactivate_button_title,
-            AppLocalizations.of(context)!.deactivate_button_message,
+            CoreLocalizations.of(context)!.deactivate_button_title,
+            CoreLocalizations.of(context)!.deactivate_button_message,
             Icon(Icons.error, color: AppColors.error),
             FlushbarPosition.TOP,
           );

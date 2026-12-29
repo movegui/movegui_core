@@ -62,13 +62,13 @@ class _AddressesListWidgetState extends State<AddressesListWidget> {
     return Column(
       children: [
         SectionHeaderWidget(
-          title: AppLocalizations.of(context)!.addresses_title,
-          subtitle: AppLocalizations.of(context)!.addresses_subtitle,
+          title: CoreLocalizations.of(context)!.addresses_title,
+          subtitle: CoreLocalizations.of(context)!.addresses_subtitle,
           icon: Icons.location_on_outlined,
           iconColor: Theme.of(context).primaryColor,
           actions: [
             HeaderButton(
-              label: AppLocalizations.of(context)!.btn_add_adress,
+              label: CoreLocalizations.of(context)!.btn_add_adress,
               icon: Icons.add,
               onPressed: () async {
                 await _addAddress();
@@ -113,11 +113,13 @@ class _AddressesListWidgetState extends State<AddressesListWidget> {
                       defaultId: widget.defaultAdress.id,
                       onDefaultAddressChanged: widget.onDefaultAddressChanged,
                       title:
-                          '${addresses[index].selectedType.localizationName(context).toUpperCase()} - ${AppLocalizations.of(context)!.input_hint_adress}',
-                      subtitle: AppLocalizations.of(context)!.address_subtitle,
+                          '${addresses[index].selectedType.localizationName(context).toUpperCase()} - ${CoreLocalizations.of(context)!.input_hint_adress}',
+                      subtitle: CoreLocalizations.of(context)!.address_subtitle,
                       onAction: () async {},
                       actionIfos: WidgetInfo(
-                        title: AppLocalizations.of(context)!.btn_register_label,
+                        title: CoreLocalizations.of(
+                          context,
+                        )!.btn_register_label,
                         enabled: true,
                         routeName: '',
                       ),
@@ -144,7 +146,7 @@ class _AddressesListWidgetState extends State<AddressesListWidget> {
                     await _addAddress();
                   },
                   buttonItem: WidgetInfo(
-                    title: AppLocalizations.of(context)!.btn_add_adress,
+                    title: CoreLocalizations.of(context)!.btn_add_adress,
                     enabled: true,
                     routeName: '',
                   ),
@@ -178,7 +180,7 @@ class _AddressesListWidgetState extends State<AddressesListWidget> {
           ),
           SizedBox(height: 10),
           Text(
-            AppLocalizations.of(context)!.address_empty_title,
+            CoreLocalizations.of(context)!.address_empty_title,
             style: TextStyle(
               color: Theme.of(context).primaryColor,
               fontWeight: FontWeight.w600,

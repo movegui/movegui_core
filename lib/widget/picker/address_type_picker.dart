@@ -46,7 +46,7 @@ class AddressTypePickerState extends State<AddressTypePicker> {
     return DropdownButtonFormField<AdressType>(
       decoration: InputDecoration(
         filled: true,
-        labelText: AppLocalizations.of(context)!.adress_type_title,
+        labelText: CoreLocalizations.of(context)!.adress_type_title,
         labelStyle: labelStyle,
         border: InputBorder.none,
         floatingLabelStyle: labelStyle,

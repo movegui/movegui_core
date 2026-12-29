@@ -54,7 +54,7 @@ class MunicipalityWidgetPickerState extends State<MunicipalityWidgetPicker> {
       decoration: InputDecoration(
         filled: true,
         //   fillColor: AppColors.backgroundColor,
-        labelText: AppLocalizations.of(context)!.commune_title,
+        labelText: CoreLocalizations.of(context)!.commune_title,
         labelStyle: labelStyle,
         border: InputBorder.none,
       ),

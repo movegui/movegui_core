@@ -17,7 +17,7 @@ class CancelButtonWidget extends StatelessWidget {
         Navigator.of(context).pop();
       },
       buttonItem: WidgetInfo(
-        title: AppLocalizations.of(context)!.btn_cancel_label,
+        title: CoreLocalizations.of(context)!.btn_cancel_label,
         enabled: true,
         routeName: '',
       ),

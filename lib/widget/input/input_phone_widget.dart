@@ -30,7 +30,7 @@ class InputPhoneWidget extends StatelessWidget {
         return MyValidators.phoneNumberValidator(value);
       },
       fontSize: fontSize ?? 14,
-      labelText: AppLocalizations.of(context)!.label_phone,
+      labelText: CoreLocalizations.of(context)!.label_phone,
       onChange: (String value) {},
       //    isNumber: false,
       isFullBorder: true,

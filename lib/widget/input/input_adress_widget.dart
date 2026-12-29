@@ -23,7 +23,7 @@ class InputAdressWidget extends StatelessWidget {
       prefixIcon: Icon(Icons.home),
       nextFocusNode: nextFocusNode,
       textInputType: TextInputType.streetAddress,
-      hintText: AppLocalizations.of(context)!.input_hint_adress,
+      hintText: CoreLocalizations.of(context)!.input_hint_adress,
       validator: (value) {
         return MyValidators.textNameValidator(value);
       },

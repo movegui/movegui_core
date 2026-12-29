@@ -29,7 +29,7 @@ class InputEmailWidget extends StatelessWidget {
       prefixIcon: Icon(Icons.mail),
       nextFocusNode: nextFocusNode,
       textInputType: TextInputType.emailAddress,
-      hintText: AppLocalizations.of(context)!.input_hint_adress_email,
+      hintText: CoreLocalizations.of(context)!.input_hint_adress_email,
       labelText: labelText ?? '',
       validator: (value) {
         return MyValidators.emailValidator(value);

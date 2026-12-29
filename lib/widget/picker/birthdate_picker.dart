@@ -65,13 +65,13 @@ class _GenderAndBirthdatePickerState extends State<BirthdatePicker> {
       initialValue: widget.birthDate ?? _selectedDate,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) => value == null
-          ? AppLocalizations.of(context)!.input_hint_birthdate_error_msg
+          ? CoreLocalizations.of(context)!.input_hint_birthdate_error_msg
           : null,
       builder: (field) {
         final selectedDate = field.value;
         final formattedDate = selectedDate != null
             ? DateFormat('dd MMM yyyy').format(selectedDate)
-            : AppLocalizations.of(context)!.input_hint_birthdate;
+            : CoreLocalizations.of(context)!.input_hint_birthdate;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,7 +81,7 @@ class _GenderAndBirthdatePickerState extends State<BirthdatePicker> {
               child: InputDecorator(
                 decoration: InputDecoration(
                   filled: true,
-                  labelText: AppLocalizations.of(context)!.label_birthdate,
+                  labelText: CoreLocalizations.of(context)!.label_birthdate,
                   labelStyle: theme,
                   border: InputBorder.none,
                 ),
@@ -95,7 +95,7 @@ class _GenderAndBirthdatePickerState extends State<BirthdatePicker> {
                           )
                         : Flexible(
                             child: Text(
-                              AppLocalizations.of(
+                              CoreLocalizations.of(
                                 context,
                               )!.input_hint_select_birthdate,
                             ),

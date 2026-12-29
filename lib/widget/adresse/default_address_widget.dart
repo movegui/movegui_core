@@ -21,7 +21,7 @@ class DefaultAddressWidget extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            AppLocalizations.of(context)!.standard_address,
+            CoreLocalizations.of(context)!.standard_address,
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
           ),
         ),
