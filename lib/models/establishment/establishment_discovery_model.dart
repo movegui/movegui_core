@@ -1,10 +1,10 @@
 import 'package:movegui_core/enum/enum_establishment_type.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/model.dart';
 
 class EstablishmentDiscoveryModel extends Model {
   final EstablishmentType establishmentType;
-  final AdressModel address;
+  final AddressModel address;
   final String? imageUrl;
   final double rating;
 
@@ -43,7 +43,7 @@ class EstablishmentDiscoveryModel extends Model {
       name: json['name'],
       description: json['description'],
       imageUrl: json['imageUrl'] ?? '',
-      address: AdressModel.fromJson(Map<String, dynamic>.from(addressJson)),
+      address: AddressModel.fromJson(Map<String, dynamic>.from(addressJson)),
       createdAt: json['createdAt'] != null
           ? json['createdAt'].toDate()
           : DateTime.now(),

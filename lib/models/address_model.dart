@@ -1,10 +1,11 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'package:movegui_core/enum/enum_adress_type.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 import 'package:movegui_core/models/model.dart';
 import 'package:uuid/uuid.dart';
 
-class AdressModel extends Model {
+class AddressModel extends Model {
   final GeoCordinatesModel? geoCordinates;
   final String address;
   final String? district;
@@ -17,7 +18,7 @@ class AdressModel extends Model {
   final int? appartementNumber;
   final int? floor;
   bool isDefault;
-  AdressModel({
+  AddressModel({
     this.geoCordinates,
     required this.address,
     required super.id,
@@ -52,7 +53,7 @@ class AdressModel extends Model {
     'houseNumber': houseNumber,
   };
 
-  factory AdressModel.fromJson(Map<String, dynamic> json) => AdressModel(
+  factory AddressModel.fromJson(Map<String, dynamic> json) => AddressModel(
     id: json['id'] ?? '',
     name: json['name'] ?? '',
     createdAt: json['createdAt'] != null
@@ -81,7 +82,7 @@ class AdressModel extends Model {
     return '$address , $district, $minucipality, $ville, $pays';
   }
 
-  static AdressModel getDaulftObject() => AdressModel(
+  static AddressModel getDaulftObject() => AddressModel(
     address: '',
     id: Uuid().v4(),
     name: '',
@@ -97,21 +98,4 @@ class AdressModel extends Model {
   );
 
   String get zoneId => '${adressType.name}_${minucipality}_$district';
-}
-
-class _AdressType {
-  static const String HOME = 'h';
-  static const String OFFICE = 'o';
-  static const String NEIGHBOR = 'n';
-  static const String OTHER = 'ot';
-}
-
-enum AdressType {
-  home(_AdressType.HOME),
-  office(_AdressType.OFFICE),
-  neighbor(_AdressType.NEIGHBOR),
-  other(_AdressType.OTHER);
-
-  final String id;
-  const AdressType(this.id);
 }

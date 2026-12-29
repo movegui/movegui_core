@@ -1,4 +1,4 @@
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/model.dart';
 import 'package:uuid/uuid.dart';
 
@@ -11,7 +11,7 @@ class PersonModel extends Model {
   final String? phone;
   final String gender;
   final DateTime? birthDate;
-  List<AdressModel?>? addresses;
+  List<AddressModel?>? addresses;
   final String? nationality;
 
   PersonModel({
@@ -65,13 +65,13 @@ class PersonModel extends Model {
     addresses: (json['addresses'] as List<dynamic>? ?? [])
         .map((e) {
           if (e is Map<String, dynamic>) {
-            return AdressModel.fromJson(e);
+            return AddressModel.fromJson(e);
           } else {
             return null;
           }
         })
         .where((e) => e != null)
-        .cast<AdressModel>()
+        .cast<AddressModel>()
         .toList(),
     // addresses: (json['addresses'] as List? ?? []).map((e) => AdressModel.fromJson(e)).toList(),
     nationality: json['nationality'],

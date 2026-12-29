@@ -1,12 +1,12 @@
 import 'package:movegui_core/enum/enum_establishment_category.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/model.dart';
 import 'package:movegui_core/models/open_hours_model.dart';
 
 abstract class EstablishmentModel extends Model {
   final String phone, email, imageUrl;
-  final AdressModel address;
+  final AddressModel address;
   final List<OpenHoursModel> weeklyHours;
   EstablishmentType establishmentType;
   double? rating;

@@ -6,7 +6,7 @@ import 'package:movegui_core/models/company/company_model.dart';
 import 'package:movegui_core/models/establishment/establishment_order_model.dart';
 import 'package:movegui_core/models/model.dart';
 import 'package:movegui_core/models/company/company_order_item_model.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
 
 class CompanyOrderModel<
   M extends CompanyModel,
@@ -53,10 +53,10 @@ class CompanyOrderModel<
     storeId: json['storeId'],
     deliveryDate: json['deliveryDate'],
     pickupDate: json['pickupDate'],
-    pickupAdress: AdressModel.fromJson(
+    pickupAdress: AddressModel.fromJson(
       Map<String, dynamic>.from(json['pickupAdress']),
     ),
-    deliveryAdress: AdressModel.fromJson(
+    deliveryAdress: AddressModel.fromJson(
       Map<String, dynamic>.from(json['deliveryAdress']),
     ),
     establishmentType: EstablishmentType.fromJson(json['establishmentType']),

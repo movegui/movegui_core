@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/enum/enum_adress_type.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 
 final _createdAt = DateTime.utc(2025, 1, 2, 3, 4);
@@ -22,7 +23,7 @@ void main() {
   group('AdressModel', () {
     test('restores address fields and coordinates from JSON', () {
       final createdAt = Timestamp.fromDate(_createdAt);
-      final address = AdressModel.fromJson({
+      final address = AddressModel.fromJson({
         'id': 'address-1',
         'name': 'Home',
         'createdAt': createdAt,

@@ -1,6 +1,6 @@
 import 'package:movegui_core/enum/enum_establishment_category.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
 import 'package:movegui_core/models/open_hours_model.dart';
 import 'package:movegui_core/models/supplier_model.dart';
@@ -43,7 +43,7 @@ class CompanyModel extends EstablishmentModel {
       name: json['name'],
       description: json['description'],
       imageUrl: json['imageUrl'] ?? '',
-      address: AdressModel.fromJson(Map<String, dynamic>.from(addressJson)),
+      address: AddressModel.fromJson(Map<String, dynamic>.from(addressJson)),
       email: json['email'] ?? '',
       phone: json['phone'] ?? '',
       createdAt: json['createdAt'] != null

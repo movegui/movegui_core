@@ -1,0 +1,95 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'core_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get address_office_title => 'Office';
+
+  @override
+  String get address_neighbor_title => 'Neighbord';
+
+  @override
+  String get address_home_title => 'Home';
+
+  @override
+  String get address_other_title => 'Other';
+
+  @override
+  String get adress_type_title => 'Address Type';
+
+  @override
+  String get commune_title => 'City';
+
+  @override
+  String get addresses_title => 'Addresses';
+
+  @override
+  String get addresses_subtitle => 'Your Addresses';
+
+  @override
+  String get btn_update_adress => 'Update Address';
+
+  @override
+  String get btn_delete_adress => 'Delete the address';
+
+  @override
+  String get btn_cancel_label => 'Cancel';
+
+  @override
+  String get btn_register_label => 'Register';
+
+  @override
+  String get btn_add_adress => 'Add Adress';
+
+  @override
+  String get address_subtitle =>
+      'Manage addresses and set the default address.';
+
+  @override
+  String get address_empty_title => 'No registed Address';
+
+  @override
+  String get input_hint_adress => 'Address';
+
+  @override
+  String get input_hint_adress_email => 'Email Address';
+
+  @override
+  String get input_hint_birthdate => 'Select birthdate';
+
+  @override
+  String get input_hint_birthdate_error_msg => 'Please select your birthdate.';
+
+  @override
+  String get input_hint_select_birthdate => 'Please select your birthdate';
+
+  @override
+  String get input_hint_quartier => 'District';
+
+  @override
+  String get input_hint_longitude => 'Longitude';
+
+  @override
+  String get input_hint_latitude => 'Latitude';
+
+  @override
+  String get label_phone => 'Phone';
+
+  @override
+  String get label_birthdate => 'Birthdate';
+
+  @override
+  String get deactivate_button_title => 'Service Unavailable ';
+
+  @override
+  String get deactivate_button_message => 'Service currently unavailable';
+
+  @override
+  String get standard_address => 'Standard Address';
+}

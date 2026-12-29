@@ -1,5 +1,5 @@
 import 'package:movegui_core/enum/enum_establishment_type.dart';
-import 'package:movegui_core/models/adress_model.dart';
+import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/establishment/establishment_model.dart';
 import 'package:movegui_core/models/order/order_item_model.dart';
 import 'package:movegui_core/models/order/order_model.dart';
@@ -14,8 +14,8 @@ abstract class EstablishmentOrderModel<
   final EstablishmentType establishmentType;
   DateTime? pickupDate;
   DateTime? deliveryDate;
-  AdressModel? pickupAdress;
-  AdressModel? deliveryAdress;
+  AddressModel? pickupAdress;
+  AddressModel? deliveryAdress;
   bool? pickupOnStore = false;
   bool? deliveryOnStore = false;
   EstablishmentOrderModel({
