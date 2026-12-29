@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/enum/enum_adress_type.dart';
-import 'package:movegui_core/extension/adress_type_localization.dart';
 import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
 import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/address_model.dart';
@@ -112,9 +111,6 @@ class _AddressesListWidgetState extends State<AddressesListWidget> {
                       addressForm: addresses[index],
                       defaultId: widget.defaultAdress.id,
                       onDefaultAddressChanged: widget.onDefaultAddressChanged,
-                      title:
-                          '${addresses[index].selectedType.localizationName(context).toUpperCase()} - ${CoreLocalizations.of(context)!.input_hint_adress}',
-                      subtitle: CoreLocalizations.of(context)!.address_subtitle,
                       onAction: () async {},
                       actionIfos: WidgetInfo(
                         title: CoreLocalizations.of(

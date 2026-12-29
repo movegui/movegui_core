@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movegui_core/consts/validator.dart';
 import 'package:movegui_core/consts/widget_constants.dart';
 import 'package:movegui_core/enum/enum_adress_type.dart';
+import 'package:movegui_core/extension/adress_type_localization.dart';
 import 'package:movegui_core/forms_ontrollers/address_form_controller.dart';
 import 'package:movegui_core/l10n/core_localizations.dart';
 import 'package:movegui_core/models/widget_info.dart';
@@ -22,8 +23,6 @@ class AddressWidget extends StatelessWidget {
   final ValueChanged<String?> onDefaultAddressChanged;
   final bool isFullBorder;
   final String defaultId;
-  final String title;
-  final String subtitle;
   final Future<void> Function() onAction;
   final WidgetInfo actionIfos;
 
@@ -35,8 +34,6 @@ class AddressWidget extends StatelessWidget {
     required this.addressForm,
     required this.defaultId,
     required this.onDefaultAddressChanged,
-    required this.title,
-    required this.subtitle,
     required this.onAction,
     required this.actionIfos,
   });
@@ -44,13 +41,15 @@ class AddressWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDesktop = Responsive.isDesktop(context);
+    final title =
+        '${addressForm.selectedType.localizationName(context)} - ${CoreLocalizations.of(context)!.input_hint_adress}';
     return Form(
       key: addressForm.formKey,
       child: Column(
         children: [
           SectionHeaderWidget(
             title: title,
-            subtitle: subtitle,
+            subtitle: CoreLocalizations.of(context)!.address_subtitle,
             icon: Icons.home,
             iconColor: Theme.of(context).primaryColor,
             actions: [
