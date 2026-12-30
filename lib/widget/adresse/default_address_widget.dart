@@ -20,11 +20,9 @@ class DefaultAddressWidget extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-          child: Text(
-            CoreLocalizations.of(context)!.standard_address,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-          ),
+        Text(
+          CoreLocalizations.of(context)!.standard_address,
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
         ),
 
         Switch(
