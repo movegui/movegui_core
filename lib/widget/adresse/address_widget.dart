@@ -25,6 +25,7 @@ class AddressWidget extends StatelessWidget {
   final String defaultId;
   final Future<void> Function() onAction;
   final WidgetInfo actionIfos;
+  final bool showActions;
 
   const AddressWidget({
     super.key,
@@ -36,6 +37,7 @@ class AddressWidget extends StatelessWidget {
     required this.onDefaultAddressChanged,
     required this.onAction,
     required this.actionIfos,
+    this.showActions = false,
   });
 
   @override
@@ -88,23 +90,26 @@ class AddressWidget extends StatelessWidget {
           SizedBox(height: WidgetConstants.sepWidget),
           _buildCoordonnatesFields(context, isDesktop),
           SizedBox(height: WidgetConstants.sepWidget),
-          Row(
-            children: [
-              Expanded(child: CancelButtonWidget()),
-              SizedBox(width: WidgetConstants.sepWidget),
-              Expanded(
-                child: ActionButtonWidget(
-                  onPressed: () async {
-                    if (addressForm.formKey.currentState?.validate() ?? false) {
-                      await onAction();
-                    }
-                  },
-                  info: actionIfos,
+          if (showActions) ...[
+            Row(
+              children: [
+                Expanded(child: CancelButtonWidget()),
+                SizedBox(width: WidgetConstants.sepWidget),
+                Expanded(
+                  child: ActionButtonWidget(
+                    onPressed: () async {
+                      if (addressForm.formKey.currentState?.validate() ??
+                          false) {
+                        await onAction();
+                      }
+                    },
+                    info: actionIfos,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          SizedBox(height: WidgetConstants.sepWidget * 0.5),
+              ],
+            ),
+            SizedBox(height: WidgetConstants.sepWidget * 0.5),
+          ],
         ],
       ),
     );
