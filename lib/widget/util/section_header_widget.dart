@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_core/consts/widget_constants.dart';
+import 'package:movegui_core/responsive.dart';
 import 'package:movegui_core/widget/util/icon_badge_widget.dart';
 import 'package:movegui_core/widget/util/layout_buider_widget.dart';
 
@@ -70,7 +71,9 @@ class SectionHeaderWidget extends StatelessWidget {
           ),
 
           Align(
-            alignment: Alignment.centerRight,
+            alignment: Responsive.isDesktop(context)
+                ? Alignment.centerRight
+                : Alignment.centerLeft,
             child: Wrap(
               spacing: 8,
               runSpacing: 8,
