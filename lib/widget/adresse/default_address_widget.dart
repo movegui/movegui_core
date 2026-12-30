@@ -18,6 +18,7 @@ class DefaultAddressWidget extends StatelessWidget {
     final bool isDefault = defaultId == addressId;
 
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Expanded(
           child: Text(
