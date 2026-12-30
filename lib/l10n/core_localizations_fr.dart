@@ -15,7 +15,7 @@ class CoreLocalizationsFr extends CoreLocalizations {
   String get address_neighbor_title => 'Voisin';
 
   @override
-  String get address_home_title => 'Maison';
+  String get address_home_title => 'Domicile';
 
   @override
   String get address_other_title => 'Autre';

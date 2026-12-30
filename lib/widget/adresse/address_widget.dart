@@ -43,14 +43,12 @@ class AddressWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDesktop = Responsive.isDesktop(context);
-    final title =
-        '${addressForm.selectedType.localizationName(context)} - ${CoreLocalizations.of(context)!.input_hint_adress}';
     return Form(
       key: addressForm.formKey,
       child: Column(
         children: [
           SectionHeaderWidget(
-            title: title,
+            title: addressForm.selectedType.localizationName(context),
             subtitle: CoreLocalizations.of(context)!.address_subtitle,
             icon: Icons.home,
             iconColor: Theme.of(context).primaryColor,
