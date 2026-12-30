@@ -6,6 +6,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   firebase_core
   cloud_firestore
   firebase_remote_config
+  geolocator_windows
   url_launcher_windows
 )
 

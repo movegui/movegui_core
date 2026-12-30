@@ -45,6 +45,13 @@ dependencies:
   firebase_remote_config: ^6.7.1
   material_ui: ^1.11.1
   another_flushbar: ^2.2.4
+  geolocator: ^14.1.2 
+  geocoding: ^5.0.1 
+  google_maps_flutter_android: ^2.16.2
+  google_maps_flutter: ^2.13.0
+  flutter_map: ^8.1.1
+  dio: ^5.9.2
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:
