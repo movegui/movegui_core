@@ -18,6 +18,7 @@ extension ConfigTypeUiExtension on ConfigType {
       ConfigType.owner => Icons.admin_panel_settings,
       ConfigType.manager => Icons.supervisor_account,
       ConfigType.employe => Icons.badge,
+      ConfigType.driver => Icons.delivery_dining_outlined,
     };
   }
 
@@ -37,6 +38,7 @@ extension ConfigTypeUiExtension on ConfigType {
       ConfigType.owner => Colors.blue,
       ConfigType.manager => Colors.purple,
       ConfigType.employe => Colors.green,
+      ConfigType.driver => Colors.green,
     };
   }
 }

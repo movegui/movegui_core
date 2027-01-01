@@ -16,14 +16,22 @@ enum EstablishmentType {
   ),
   pharmacy(module: ConfigType.pharmacy, nameKey: 'module_pharmacy_name'),
   restaurant(module: ConfigType.restaurant, nameKey: 'module_restaurant_name'),
+  devivery(
+    module: ConfigType.driver,
+    nameKey: 'module_delivery_name',
+    organization: Organization.Movegui_Admin,
+  ),
   other(module: ConfigType.other, nameKey: 'module_other_name');
 
   final ConfigType module;
   final String nameKey;
   final Organization organization;
 
-  const EstablishmentType({required this.module, required this.nameKey})
-    : organization = Organization.Establishment;
+  const EstablishmentType({
+    required this.module,
+    required this.nameKey,
+    this.organization = Organization.Establishment,
+  });
 
   String get collectionName {
     return switch (this) {
@@ -42,6 +50,7 @@ enum EstablishmentType {
       EstablishmentType.supplier => MoveGuiCollections.COLLECTION_SUPPLIERS,
 
       EstablishmentType.pharmacy => MoveGuiCollections.COLLECTION_PHARMACIES,
+      EstablishmentType.devivery => MoveGuiCollections.COLLECTION_DELIVERIES,
 
       EstablishmentType.other => '',
     };
@@ -52,7 +61,7 @@ enum EstablishmentType {
       'module': module.name,
       'nameKey': nameKey,
       'collectionName': collectionName,
-      'organization': organization,
+      'organization': organization.name,
     };
   }
 

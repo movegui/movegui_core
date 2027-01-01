@@ -12,5 +12,6 @@ enum ConfigType {
   owner,
   manager,
   employe,
+  driver,
   other,
 }

@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:math';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/foundation.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:movegui_core/enum/enum_adress_type.dart';
+import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/models/address_model.dart';
 import 'package:movegui_core/models/geo_cordinates_model.dart';
 import 'package:movegui_core/services/api_service.dart';
@@ -202,5 +204,23 @@ class LocationService {
 
   double _degToRad(double degree) {
     return degree * pi / 180;
+  }
+
+  Future<Map<String, dynamic>> createLocationRequest({
+    required EstablishmentType estatblishmentType,
+    required String name,
+    required String id,
+  }) async {
+    final callable = FirebaseFunctions.instanceFor(
+      region: 'us-central1',
+    ).httpsCallable('createLocationRequest');
+
+    final result = await callable.call({
+      'targetType': estatblishmentType.toJson(),
+      'targetName': name.trim(),
+      'targetId': id.trim(),
+    });
+
+    return Map<String, dynamic>.from(result.data as Map);
   }
 }
