@@ -1,3 +1,4 @@
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_core/enum/enum_establishment_type.dart';
 import 'package:movegui_core/error/message_widget.dart';
@@ -46,17 +47,27 @@ class _RequestLocationButtonState extends State<RequestLocationButton> {
           context,
         )!.location_request_success_message,
       );
-    } catch (error) {
+    } on FirebaseFunctionsException catch (e, stackTrace) {
+      debugPrint('Firebase Functions error:');
+      debugPrint('Code: ${e.code}');
+      debugPrint('Message: ${e.message}');
+      debugPrint('Details: ${e.details}');
+      debugPrintStack(stackTrace: stackTrace);
+
       if (!mounted) return;
 
-      MessageWidget.errorMessage(
+      await MessageWidget.errorMessage(
         context: context,
-        title: error is String
-            ? error
-            : CoreLocalizations.of(context)!.location_request_error_title,
-        message: CoreLocalizations.of(context)!.location_request_error_message,
+        title: CoreLocalizations.of(context)!.location_request_error_title,
+        message:
+            e.message ??
+            CoreLocalizations.of(context)!.location_request_error_message,
       );
-      debugPrint('Error requesting location: $error');
+    } catch (error, stackTrace) {
+      if (!mounted) return;
+
+      debugPrint('Unexpected error: $error');
+      debugPrintStack(stackTrace: stackTrace);
     } finally {
       if (mounted) {
         setState(() => isLoading = false);
