@@ -92,4 +92,28 @@ class CoreLocalizationsEn extends CoreLocalizations {
 
   @override
   String get standard_address => 'Standard Address';
+
+  @override
+  String get location_request_success_title => 'Demande de localisation';
+
+  @override
+  String get location_request_success_message =>
+      'Votre demande de localisation a été envoyée avec succès.';
+
+  @override
+  String get location_request_error_title =>
+      'Erreur lors de l\'envoi de la demande';
+
+  @override
+  String get location_request_error_message =>
+      'Une erreur est survenue lors de l\'envoi de votre demande de localisation. Veuillez réessayer plus tard.';
+
+  @override
+  String get btn_request_location => 'Demander la localisation';
+
+  @override
+  String get btn_location_request_cancel => 'Annuler la demande';
+
+  @override
+  String get btn_location_is_loading => 'Demande en cours...';
 }

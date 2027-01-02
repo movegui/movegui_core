@@ -86,8 +86,11 @@ class AddressWidget extends StatelessWidget {
             },
           ),
           SizedBox(height: WidgetConstants.sepWidget),
+          /*
           _buildCoordonnatesFields(context, isDesktop),
           SizedBox(height: WidgetConstants.sepWidget),
+          */
+
           if (showActions) ...[
             Row(
               children: [
@@ -134,6 +137,7 @@ class AddressWidget extends StatelessWidget {
     );
   }
 
+/*
   Widget _buildCoordonnatesFields(BuildContext context, bool isDesktop) {
     return LayoutBuilderWidget(
       children: [
@@ -160,4 +164,5 @@ class AddressWidget extends StatelessWidget {
       ],
     );
   }
+  */
 }

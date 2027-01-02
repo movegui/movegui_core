@@ -50,12 +50,15 @@ class AddressFormController extends FormController<AddressModel> {
     isDefault = model.isDefault;
   }
 
+  /*
+
   bool isEmpty() {
     return address.text.isEmpty &&
         latitude.text.isEmpty &&
         district.text.isEmpty &&
         longitude.text.isEmpty;
   }
+  */
 
   String getLabelCommune(String value) {
     switch (value) {

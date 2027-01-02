@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalCupertinoLocalizations, GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
 
@@ -266,6 +266,48 @@ abstract class CoreLocalizations {
   /// In en, this message translates to:
   /// **'Standard Address'**
   String get standard_address;
+
+  /// No description provided for @location_request_success_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Demande de localisation'**
+  String get location_request_success_title;
+
+  /// No description provided for @location_request_success_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Votre demande de localisation a été envoyée avec succès.'**
+  String get location_request_success_message;
+
+  /// No description provided for @location_request_error_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Erreur lors de l\'envoi de la demande'**
+  String get location_request_error_title;
+
+  /// No description provided for @location_request_error_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Une erreur est survenue lors de l\'envoi de votre demande de localisation. Veuillez réessayer plus tard.'**
+  String get location_request_error_message;
+
+  /// No description provided for @btn_request_location.
+  ///
+  /// In en, this message translates to:
+  /// **'Demander la localisation'**
+  String get btn_request_location;
+
+  /// No description provided for @btn_location_request_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Annuler la demande'**
+  String get btn_location_request_cancel;
+
+  /// No description provided for @btn_location_is_loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Demande en cours...'**
+  String get btn_location_is_loading;
 }
 
 class _CoreLocalizationsDelegate

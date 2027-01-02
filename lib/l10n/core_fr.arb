@@ -55,5 +55,19 @@
     "deactivate_button_message": "Service indisponible pour le moment",
     "@deactivate_button_message": {},
     "standard_address": "Adresse Standard",
-    "@standard_address": {}
+    "@standard_address": {},
+    "location_request_success_title": "Demande de localisation",
+    "@location_request_success_title": {},
+    "location_request_success_message": "Votre demande de localisation a été envoyée avec succès.",
+    "@location_request_success_message": {},
+    "location_request_error_title": "Erreur lors de l'envoi de la demande",
+    "@location_request_error_title": {},
+    "location_request_error_message": "Une erreur est survenue lors de l'envoi de votre demande de localisation. Veuillez réessayer plus tard.",
+    "@location_request_error_message": {},
+    "btn_request_location": "Demander la localisation",
+    "@btn_request_location": {},
+    "btn_location_request_cancel": "Annuler la demande",
+    "@btn_location_request_cancel": {},
+    "btn_location_is_loading": "Demande en cours...",
+    "@btn_location_is_loading": {}
 }
