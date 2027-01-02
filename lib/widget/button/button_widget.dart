@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:movegui_core/error/message_widget.dart';
 import 'package:movegui_core/l10n/core_localizations.dart';

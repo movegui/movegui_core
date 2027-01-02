@@ -137,7 +137,7 @@ class AddressWidget extends StatelessWidget {
     );
   }
 
-/*
+  /*
   Widget _buildCoordonnatesFields(BuildContext context, bool isDesktop) {
     return LayoutBuilderWidget(
       children: [

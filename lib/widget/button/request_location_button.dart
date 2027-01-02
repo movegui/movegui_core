@@ -51,9 +51,12 @@ class _RequestLocationButtonState extends State<RequestLocationButton> {
 
       MessageWidget.errorMessage(
         context: context,
-        title: CoreLocalizations.of(context)!.location_request_error_title,
+        title: error is String
+            ? error
+            : CoreLocalizations.of(context)!.location_request_error_title,
         message: CoreLocalizations.of(context)!.location_request_error_message,
       );
+      debugPrint('Error requesting location: $error');
     } finally {
       if (mounted) {
         setState(() => isLoading = false);
