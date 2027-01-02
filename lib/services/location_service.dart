@@ -13,6 +13,9 @@ import 'package:movegui_core/services/api_service.dart';
 
 import 'package:uuid/uuid.dart';
 
+typedef LocationRequestCaller =
+    Future<Map<String, dynamic>> Function(Map<String, dynamic> data);
+
 class LocationService {
   final ApiService api;
 
@@ -210,16 +213,23 @@ class LocationService {
     required EstablishmentType estatblishmentType,
     required String name,
     required String id,
+    LocationRequestCaller? caller,
   }) async {
+    final data = {
+      'targetType': estatblishmentType.toJson(),
+      'targetName': name.trim(),
+      'targetId': id.trim(),
+    };
+
+    if (caller != null) {
+      return caller(data);
+    }
+
     final callable = FirebaseFunctions.instanceFor(
       region: 'us-central1',
     ).httpsCallable('createLocationRequest');
 
-    final result = await callable.call({
-      'targetType': estatblishmentType.toJson(),
-      'targetName': name.trim(),
-      'targetId': id.trim(),
-    });
+    final result = await callable.call(data);
 
     return Map<String, dynamic>.from(result.data as Map);
   }
